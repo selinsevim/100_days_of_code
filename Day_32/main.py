@@ -2,6 +2,11 @@ import smtplib
 import datetime as dt
 import random
 
+my_email = my_email
+receiver_email = receiver_email
+password = password
+
+
 now = dt.datetime.now()
 # print(now)
 year = now.year
