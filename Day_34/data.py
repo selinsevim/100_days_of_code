@@ -110,4 +110,3 @@ response = requests.get(
 )
 response.raise_for_status()
 question_data = response.json()["results"]
-print(question_data)
