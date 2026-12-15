@@ -37,32 +37,19 @@ stock = session_stock.get(
 # stock = requests.get(url="https://www.alphavantage.co/query?", params=stock_parameters)
 stock.raise_for_status()
 stock_data = stock.json()
+print(stock_data)
+
+stock_data_list = [value for (key, value) in stock_data["Time Series (Daily)"].items()]
+yesterday = stock_data_list[0]
+day_before_yesterday = stock_data_list[1]
 
 if stock.from_cache:
     print("Using cached data!")
 else:
     print("Making a new API request!")
 
-
-today = date.today()
-print("Today is: ", today)
-
-# Yesterday date
-yesterday = today - timedelta(days=1)
-print("Yesterday was: ", yesterday)
-
-# print(stock_data["Time Series (Daily)"][str(yesterday)]["4. close"])
-
-# The day before yesterday
-day_before_yesterday = today - timedelta(days=2)
-print("The day before Yesterday was: ", day_before_yesterday)
-# print(stock_data["Time Series (Daily)"][str(day_before_yesterday)]["4. close"])
-
 # Get the stock prices
-difference = abs(
-    float(stock_data["Time Series (Daily)"][str(yesterday)]["4. close"])
-    - float(stock_data["Time Series (Daily)"][str(day_before_yesterday)]["4. close"])
-)
+difference = abs(float(yesterday["4. close"]) - float(day_before_yesterday["4. close"]))
 
 print(difference)
 
