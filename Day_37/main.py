@@ -62,3 +62,6 @@ update_pixel = requests.put(UPDATING_ENDPOINT, json=updated_params, headers=head
 print(update_pixel.text)
 
 # Delete a pixed
+
+delete_pixel = requests.delete(UPDATING_ENDPOINT, headers=headers)
+print(delete_pixel.text)
