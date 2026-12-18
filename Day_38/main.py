@@ -8,6 +8,7 @@ BASE_URL = "https://app.100daysofpython.dev"
 SHEETY_URL = (
     "https://api.sheety.co/210cccf5b86acda0ee013091d5a6c9a8/withoutTracking/workouts"
 )
+SHEETY_TOKEN = os.environ.get("SHEETY_TOKEN")
 AGE = 33
 WEIGHT = 70
 HEIGHT = 163
@@ -46,5 +47,8 @@ sheety_param = {
     }
 }
 
-sheety_response = requests.post(SHEETY_URL, json=sheety_param)
-print(sheety_response.text)
+# Bearer Authentification
+bearer_headers = {"Authorization": f"Bearer {SHEETY_TOKEN}"}
+
+sheety_response = requests.post(SHEETY_URL, json=sheety_param, headers=bearer_headers)
+print(sheety_response.json())
